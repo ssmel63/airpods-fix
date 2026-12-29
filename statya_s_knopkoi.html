@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42 копии за три часа: как AirPods Pro 3 съедают память iPhone</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73;
+    --accent:#0071e3; --accent-d:#005bb8; --line:#d2d2d7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.6}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:8px 0 6px}
+  .lead{color:var(--muted);margin:0 0 28px;font-size:16px}
+  h2{font-size:21px;margin:36px 0 10px}
+  p{margin:0 0 14px}
+  ol{margin:0 0 14px;padding-left:22px}
+  ol li{margin-bottom:10px}
+  .hero{padding:28px 0 0}
+  .badge{display:inline-block;font-size:13px;color:var(--muted);
+         border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .download{background:var(--card);border:1px solid var(--line);border-radius:16px;
+            padding:24px;margin:28px 0;text-align:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-size:18px;font-weight:bold;padding:15px 42px;border-radius:12px;
+       transition:background .2s,transform .2s}
+  .btn:hover{background:var(--accent-d);transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .dl-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+  .note{border-left:4px solid var(--accent);padding:2px 0 2px 16px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;
+         color:var(--muted);font-size:14px}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  @media (max-width:480px){h1{font-size:24px} .btn{width:100%;padding:15px 20px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <span class="badge">AirPods Pro 3 &middot; прошивка 9B47 &middot; iOS</span>
+    <h1>42 копии за три часа: как AirPods Pro 3 съедают память iPhone</h1>
+    <p class="lead">Расследование одного маленького бага, который ворует гигабайты. И что с этим делать — по шагам.</p>
+  </div>
+
+  <section class="download reveal">
+    <p style="font-size:18px;font-weight:bold;margin:0 0 6px">Скачать комплект проверки</p>
+    <p style="margin:0 0 18px">Скрипт проверки каталога Apple, мониторинг и инструкция. Для Windows и Mac.</p>
+    <a class="btn" href="airpods_9b47_kit.zip" download>Скачать комплект</a>
+    <p class="dl-note">Архив ~48 КБ &middot; устанавливается на компьютер, а не на iPhone</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Началось с жалобы</h2>
+    <p>Издание MacRumors обратило внимание на странные жалобы владельцев AirPods Pro 3: у людей на iPhone тает свободное место, а «Системные данные» раздуваются до 130 гигабайт. Разобрались. Оказалось, виновата прошивка наушников версии 9B47 и ошибка на стороне Apple.</p>
+    <p>Механика простая и оттого неприятная. При каждом подключении наушников iPhone проверяет наличие обновлений. Из-за ошибки он каждый раз получает ответ: «есть новая версия». Телефон скачивает файл прошивки, распаковывает — а наушники его отклоняют, потому что эта версия уже стоит. Следующая проверка повторяет всё с начала. Каждая копия весит около 18 МБ, а копятся они быстрее, чем iOS успевает их удалять.</p>
+    <p>Один из разработчиков рассказал на форуме Apple: после сброса iPhone до заводских настроек за три часа на устройстве появились 42 копии файла обновления. Редакция MacRumors воспроизвела ошибку в бета-версии iOS 27.4 — одного переподключения хватило, чтобы минус 300 МБ свободного места.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Причина: одна опечатка в каталоге Apple</h2>
+    <p>Разработчик StevenChang заглянул в каталог прошивок mesu.apple.com — тот самый, откуда iPhone берёт обновления для аксессуаров. И нашёл там кривую запись: у прошивки 9B47 для наушников AirPods Pro 3 (модель A3064) указана минорная версия около 3,4 квадриллиона вместо нормальных значений. При этом в записи зарядного футляра та же сборка записана корректно.</p>
+    <p>iPhone сверяет версии, видит «обновление» — и по кругу. Сброс телефона не помогает: источник ошибки не в телефоне, а на серверах Apple.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Решение для iPhone: пять шагов</h2>
+    <div class="steps">
+      <ol>
+        <li><strong>Проверить, ваша ли это история.</strong> Настройки → Основные → Хранилище iPhone → запишите объём «Системных данных». Подключите наушники, попользуйтесь, сравните. Если раздел стабильно растёт на сотни мегабайт — это оно.</li>
+        <li><strong>Остановить цикл.</strong> Настройки → Bluetooth → значок «i» рядом с AirPods Pro 3 → «Забыть это устройство». Копии перестанут создаваться, а iOS начнёт постепенно вычищать старые.</li>
+        <li><strong>Дать телефону время на уборку.</strong> Пока наушники «забыты», пользуйтесь ими как обычными Bluetooth-наушниками. За сутки без сопряжения объём накопившихся файлов у одного из пользователей упал с 12,8 до 8,6 ГБ.</li>
+        <li><strong>Вернуть наушники в строй.</strong> Когда Apple поправит запись в каталоге, спокойно сопрягайте заново. Проверка простая: подключили наушники — «Системные данные» не растут. Значит, починили.</li>
+        <li><strong>Не тратить время на то, что не работает.</strong> Сброс до заводских настроек, отключение интернета и ручное удаление файлов проблему не решают.</li>
+      </ol>
+    </div>
+    <p class="note">Честно и прямо: архив со скриптом устанавливается на компьютер, а не на iPhone — до системных папок айфона без джейлбрейка не добраться. Само решение на iPhone — шаги выше.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>А для тех, кто любит докопаться до корня</h2>
+    <p>Для компьютера я собрал небольшой комплект: скрипт на Python, который скачивает каталог MESU и проверяет запись 9B47 — «баг ещё не исправлен» или «запись починили», плюс мониторинг накопления копий на Mac и чистку дубликатов. Ничего устанавливать не нужно: распаковали, запустили двойным кликом. Инструкция прилагается.</p>
+    <p>Это ваш индикатор конца истории: как только скрипт скажет «запись починили» — можно переподключать наушники.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Что в итоге</h2>
+    <p>Проблема затронула не всех владельцев AirPods Pro 3, но тем, кого задела, сейчас помогает только «Забыть это устройство» и ожидание. Apple в курсе — жалобы на форуме идут с 20 декабря, а исправление — это правка одной строки на сервере. Ждём.</p>
+    <footer>Игорь &middot; декабрь 2026</footer>
+  </section>
+</main>
+<script>
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
